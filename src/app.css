@@ -1,0 +1,439 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:wdth@75..100&display=swap');
+@import "tailwindcss";
+
+@import "tw-animate-css";
+
+/* Highlight.js theme for syntax highlighting */
+@import "highlight.js/styles/github.css" layer(base);
+@import "highlight.js/styles/github-dark.css" layer(base) (prefers-color-scheme: dark);
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.98 0.01 196);
+  --foreground: oklch(0.22 0.04 226);
+  --card: oklch(0.995 0.008 190);
+  --card-foreground: oklch(0.22 0.04 226);
+  --popover: oklch(1 0.006 190);
+  --popover-foreground: oklch(0.22 0.04 226);
+  --primary: oklch(0.49 0.17 236);
+  --primary-foreground: oklch(0.98 0.01 196);
+  --secondary: oklch(0.94 0.03 185);
+  --secondary-foreground: oklch(0.26 0.06 220);
+  --muted: oklch(0.955 0.015 200);
+  --muted-foreground: oklch(0.5 0.05 220);
+  --accent: oklch(0.78 0.15 160);
+  --accent-foreground: oklch(0.17 0.03 190);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.9 0.02 206);
+  --input: oklch(0.9 0.02 206);
+  --ring: oklch(0.63 0.14 209);
+  --chart-1: oklch(0.56 0.2 236);
+  --chart-2: oklch(0.69 0.15 163);
+  --chart-3: oklch(0.42 0.09 218);
+  --chart-4: oklch(0.77 0.12 188);
+  --chart-5: oklch(0.63 0.17 148);
+  --sidebar: oklch(0.985 0.008 196);
+  --sidebar-foreground: oklch(0.22 0.04 226);
+  --sidebar-primary: oklch(0.49 0.17 236);
+  --sidebar-primary-foreground: oklch(0.98 0.01 196);
+  --sidebar-accent: oklch(0.94 0.03 185);
+  --sidebar-accent-foreground: oklch(0.26 0.06 220);
+  --sidebar-border: oklch(0.9 0.02 206);
+  --sidebar-ring: oklch(0.63 0.14 209);
+}
+
+.dark {
+  --background: oklch(0.19 0.03 225);
+  --foreground: oklch(0.96 0.012 190);
+  --card: oklch(0.24 0.035 222);
+  --card-foreground: oklch(0.96 0.012 190);
+  --popover: oklch(0.24 0.035 222);
+  --popover-foreground: oklch(0.96 0.012 190);
+  --primary: oklch(0.74 0.14 205);
+  --primary-foreground: oklch(0.19 0.03 225);
+  --secondary: oklch(0.3 0.035 200);
+  --secondary-foreground: oklch(0.95 0.02 190);
+  --muted: oklch(0.27 0.02 215);
+  --muted-foreground: oklch(0.77 0.04 192);
+  --accent: oklch(0.63 0.14 163);
+  --accent-foreground: oklch(0.15 0.02 190);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(0.38 0.03 214 / 60%);
+  --input: oklch(0.38 0.03 214 / 70%);
+  --ring: oklch(0.7 0.14 205);
+  --chart-1: oklch(0.71 0.16 205);
+  --chart-2: oklch(0.68 0.14 160);
+  --chart-3: oklch(0.61 0.12 230);
+  --chart-4: oklch(0.55 0.1 185);
+  --chart-5: oklch(0.8 0.1 175);
+  --sidebar: oklch(0.22 0.03 223);
+  --sidebar-foreground: oklch(0.96 0.012 190);
+  --sidebar-primary: oklch(0.74 0.14 205);
+  --sidebar-primary-foreground: oklch(0.19 0.03 225);
+  --sidebar-accent: oklch(0.3 0.035 200);
+  --sidebar-accent-foreground: oklch(0.95 0.02 190);
+  --sidebar-border: oklch(0.38 0.03 214 / 60%);
+  --sidebar-ring: oklch(0.7 0.14 205);
+}
+
+/* Custom thin scrollbars */
+.scrollbar-thin {
+  scrollbar-width: thin; /* Firefox */
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px; /* Make scrollbar thinner */
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgb(209 213 219); /* light gray */
+  border-radius: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(156 163 175); /* darker gray on hover */
+}
+
+/* Dark mode scrollbar */
+.dark .scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgb(75 85 99); /* dark gray */
+}
+
+.dark .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(107 114 128); /* lighter gray on hover */
+}
+
+@theme {
+ --font-inter: "Inter", "sans-serif"; 
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Pricing Card Gradients and Animations */
+  .pricing-gradient-free {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(22, 163, 74, 0.05) 100%);
+  }
+  
+  .pricing-gradient-starter {
+    background: rgba(34, 197, 94, 0.02);
+    border: 1px solid rgba(34, 197, 94, 0.1);
+    transition: border-color 0.2s ease;
+  }
+  
+  .pricing-gradient-starter:hover {
+    border-color: rgba(34, 197, 94, 0.15);
+  }
+  
+  .pricing-gradient-pro {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.24) 0%, rgba(34, 197, 94, 0.16) 100%);
+    border: 1px solid rgba(14, 165, 233, 0.22);
+  }
+  
+  .pricing-gradient-advanced {
+    background: rgba(34, 197, 94, 0.02);
+    border: 1px solid rgba(34, 197, 94, 0.1);
+    transition: border-color 0.2s ease;
+  }
+  
+  .pricing-gradient-advanced:hover {
+    border-color: rgba(34, 197, 94, 0.15);
+  }
+  
+  .pricing-card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .pricing-card-hover:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .pricing-popular-glow {
+    position: relative;
+    animation: gentle-glow 2s ease-in-out infinite alternate;
+  }
+  
+  .pricing-popular-glow::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #0ea5e9, #2563eb, #22c55e, #0ea5e9);
+    background-size: 300% 300%;
+    border-radius: calc(var(--radius) + 2px);
+    z-index: -1;
+    animation: gradient-shift 3s ease infinite;
+  }
+  
+  @keyframes gentle-glow {
+    from {
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.28);
+    }
+    to {
+      box-shadow: 0 0 30px rgba(34, 197, 94, 0.35), 0 0 60px rgba(14, 165, 233, 0.18);
+    }
+  }
+  
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  
+  .pricing-icon-glow {
+    background: linear-gradient(135deg, var(--icon-color-1), var(--icon-color-2));
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+  
+  .pricing-icon-glow:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  }
+  
+  .pricing-button-gradient {
+    background: linear-gradient(135deg, var(--button-color-1), var(--button-color-2));
+    border: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .pricing-button-gradient::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  .pricing-button-gradient:hover::before {
+    left: 100%;
+  }
+  
+  .pricing-text-gradient {
+    background: linear-gradient(135deg, var(--text-color-1), var(--text-color-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+  }
+  
+  .pricing-badge-pulse {
+    animation: badge-pulse 2s infinite;
+  }
+  
+  @keyframes badge-pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+  }
+
+  /* Free Plan Horizontal Card Styles - Minimal & Understated */
+  .pricing-free-card-horizontal {
+    background: rgba(34, 197, 94, 0.02);
+    border: 1px solid rgba(34, 197, 94, 0.1);
+    transition: border-color 0.2s ease;
+  }
+  
+  .pricing-free-card-horizontal:hover {
+    border-color: rgba(34, 197, 94, 0.15);
+  }
+  
+  .pricing-free-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  
+  .pricing-free-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--color-muted-foreground);
+  }
+  
+  .pricing-free-icon-container {
+    background: #22c55e;
+  }
+  
+  /* Responsive adjustments for Free plan */
+  @media (max-width: 768px) {
+    .pricing-free-features {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .pricing-free-card-horizontal {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  /* Markdown content styling */
+  .markdown-content pre {
+    @apply rounded-md p-3 my-3 overflow-x-auto border border-gray-300 dark:border-gray-600 font-mono text-sm leading-relaxed relative;
+    /* Darker background in light mode for better syntax highlighting visibility */
+    background-color: #000000d5;
+  }
+  
+  .dark .markdown-content pre {
+    /* Let highlight.js handle dark mode background */
+    background-color: transparent;
+  }
+  
+  .markdown-content code {
+    @apply bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm font-mono text-red-600 dark:text-red-400;
+  }
+  
+  .markdown-content pre code {
+    @apply border-none p-0 text-sm font-mono leading-relaxed;
+    /* Let highlight.js handle colors and background */
+    background: transparent !important;
+  }
+  
+  /* Highlight.js styling integration */
+  .markdown-content pre code.hljs {
+    @apply rounded-none;
+    /* Ensure highlight.js styles take precedence */
+  }
+  
+  /* Copy button styling */
+  .code-copy-button {
+    @apply absolute top-2 right-2 rounded bg-gray-700 dark:bg-gray-600 text-white hover:bg-gray-600 dark:hover:bg-gray-500 transition-colors cursor-pointer opacity-70 hover:opacity-100 flex items-center justify-center;
+    z-index: 10;
+    width: 20px;
+    height: 20px;
+  }
+  
+  .code-copy-button svg {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .code-copy-button:hover {
+    @apply shadow-md;
+  }
+  
+  .markdown-content h1 {
+    @apply text-2xl font-bold mb-4 mt-6;
+  }
+  
+  .markdown-content h2 {
+    @apply text-xl font-semibold mb-3 mt-5;
+  }
+  
+  .markdown-content h3 {
+    @apply text-lg font-semibold mb-2 mt-4;
+  }
+  
+  .markdown-content h4 {
+    @apply text-base font-semibold mb-2 mt-3;
+  }
+  
+  .markdown-content h5 {
+    @apply text-sm font-semibold mb-1 mt-2;
+  }
+  
+  .markdown-content h6 {
+    @apply text-xs font-semibold mb-1 mt-2;
+  }
+  
+  .markdown-content p {
+    @apply mb-4 leading-relaxed;
+  }
+  
+  .markdown-content ul {
+    @apply list-disc list-inside mb-4 space-y-1;
+  }
+  
+  .markdown-content ol {
+    @apply list-decimal list-inside mb-4 space-y-1;
+  }
+  
+  .markdown-content li {
+    @apply ml-4;
+  }
+  
+  .markdown-content blockquote {
+    @apply border-l-4 border-slate-300 dark:border-slate-600 pl-4 my-4 italic text-slate-600 dark:text-slate-400;
+  }
+  
+  .markdown-content strong {
+    @apply font-semibold;
+  }
+  
+  .markdown-content em {
+    @apply italic;
+  }
+}
